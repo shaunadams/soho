@@ -1,0 +1,273 @@
+/* =========================================================================
+   Photo Scroll — pinned horizontal photo row that opens photos full screen.
+   Markup:   <section class="photo-scroll" data-photo-scroll> <ul class="photo-scroll__list"> <li class="photo-scroll__item" data-title="…"><img …></li> … </ul> </section>
+   Script:   assets/js/photo-scroll.js (adds .is-ready and the pinned layout)
+   Theme it by overriding the --ps-* custom properties on .photo-scroll.
+   ========================================================================= */
+
+.photo-scroll {
+  --ps-bg: #26323f;                     /* section background (the site navy) */
+  --ps-ink: #ffffff;                    /* title + UI text colour */
+  --ps-ink-soft: rgba(255, 255, 255, .75);
+  --ps-ink-faint: rgba(255, 255, 255, .38);
+  --ps-card-bg: #1d1d1d;                /* shows while a photo is loading */
+  --ps-outline: #ffffff;                /* active thumbnail outline */
+  --ps-title-font: var(--serif, "Cormorant Garamond"), Georgia, "Times New Roman", serif;
+  --ps-ui-font: var(--sans, "Poppins"), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  position: relative;
+  background: var(--ps-bg);
+  color: var(--ps-ink);
+  overscroll-behavior-x: none;          /* a sideways trackpad swipe here must not go "back a page" */
+}
+
+/* ---------- Without JavaScript (or before it runs): a simple swipeable row ---------- */
+.photo-scroll__list {
+  list-style: none;
+  margin: 0;
+  padding: 32px clamp(16px, 3vw, 24px);
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.photo-scroll__item {
+  flex: 0 0 min(62vw, 320px);
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  scroll-snap-align: center;
+  background: var(--ps-card-bg);
+}
+.photo-scroll__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Enhanced (JS ready) ---------- */
+.photo-scroll.is-ready .photo-scroll__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  overflow: clip;          /* stops focus from scrolling the pinned area */
+  touch-action: pan-y;     /* vertical swipes scroll the page; horizontal swipes drive the row */
+}
+.photo-scroll.is-ready .photo-scroll__list {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  overflow: visible;
+}
+.photo-scroll.is-ready .photo-scroll__item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  flex: none;
+  aspect-ratio: auto;
+  overflow: hidden;
+  will-change: transform;
+  transition: opacity .45s ease;
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.photo-scroll.is-ready .photo-scroll__item img {
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 170%;             /* wider than the card so it can slide (parallax); JS keeps this in sync */
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .6s ease, scale .7s cubic-bezier(.2, .7, .2, 1);
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  will-change: transform;
+}
+.photo-scroll.is-ready .photo-scroll__item img.is-loaded { opacity: 1; }
+.photo-scroll.is-ready .photo-scroll__item:focus-visible { box-shadow: inset 0 0 0 2px var(--ps-outline); }
+
+/* Hover (row only): dim the others, zoom the one under the pointer */
+.photo-scroll.is-hovering .photo-scroll__item:not(.is-hover) { opacity: .6; }
+.photo-scroll .photo-scroll__item.is-hover img { scale: 1.04; }
+
+/* ---------- UI layered over the photos (created by the script) ---------- */
+.photo-scroll__counter {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  z-index: 50;
+  font: 300 10px/1 var(--ps-ui-font);
+  letter-spacing: .12em;
+  color: var(--ps-ink-soft);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.photo-scroll__hint {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  z-index: 50;
+  font: 300 10px/1 var(--ps-ui-font);
+  letter-spacing: .08em;
+  color: var(--ps-ink-faint);
+  pointer-events: none;
+}
+@media (max-width: 1099px) { .photo-scroll__hint { display: none; } }
+
+/* The corner hint is only for the open state; the row has its own centred hint below it */
+.photo-scroll.is-ready:not(.is-open) .photo-scroll__hint { opacity: 0; }
+
+/* "Gallery" heading, 40px above the row */
+.photo-scroll__heading {
+  margin: 0 0 24px;
+  padding-inline: 16px;
+  font: 400 clamp(40px, 5vw, 64px)/1 var(--ps-title-font);
+  letter-spacing: -.01em;
+  text-align: center;
+  color: var(--ps-ink);
+}
+.photo-scroll.is-ready .photo-scroll__heading {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - var(--ps-row-top, 30%) + 40px);
+  z-index: 5;
+  margin: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+
+/* "Keep scrolling to view / Click (or Tap) to enlarge", 40px below the row */
+.photo-scroll__row-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--ps-row-bottom, 70%) + 40px);
+  z-index: 5;
+  font: 300 11px/1.6 var(--ps-ui-font);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ps-ink-soft);
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+/* Row view: the slide count sits centred 10px under the hint, in the same style as the hint.
+   When a photo is open it moves back to the bottom right, clear of the thumbnail rail. */
+.photo-scroll.is-ready:not(.is-open) .photo-scroll__counter {
+  left: 0;
+  right: 0;
+  top: calc(var(--ps-hint-bottom, 80%) + 10px);
+  bottom: auto;
+  font: 300 11px/1.6 var(--ps-ui-font);
+  letter-spacing: .1em;
+  text-align: center;
+}
+
+/* Both fade out while a photo is open full screen */
+.photo-scroll.is-open .photo-scroll__heading,
+.photo-scroll.is-open .photo-scroll__row-hint { opacity: 0; }
+
+.photo-scroll__title {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.photo-scroll__title-text {
+  margin: 0;
+  font: 400 clamp(32px, 3.8vw, 58px)/1.1 var(--ps-title-font);
+  letter-spacing: -.01em;
+  text-align: center;
+  padding-inline: 20%;
+  color: var(--ps-ink);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .7), 0 0 30px rgba(0, 0, 0, .5);   /* 70% black drop shadow: legible over bright photos */
+  /* Soft dark glow behind the title (fades with it) */
+  padding-block: 1.1em;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .38), rgba(0, 0, 0, .18) 55%, transparent);
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity .6s ease, translate .8s cubic-bezier(.2, .8, .2, 1);
+}
+.photo-scroll__plus {
+  position: absolute;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .7);
+  top: 50%;
+  translate: 0 -50%;
+  font: 200 18px/1 var(--ps-ui-font);
+  color: var(--ps-ink);
+  opacity: 0;
+  transition: opacity .6s ease .1s;
+}
+.photo-scroll__plus--l { left: 17%; }
+.photo-scroll__plus--r { right: 17%; }
+@media (max-width: 699px) {
+  .photo-scroll__title-text { padding-inline: 14%; font-size: 30px; }
+  .photo-scroll__plus--l { left: 5%; }
+  .photo-scroll__plus--r { right: 5%; }
+}
+.photo-scroll__title.is-shown .photo-scroll__title-text { opacity: 1; translate: 0 0; }
+.photo-scroll__title.is-shown .photo-scroll__plus { opacity: .8; }
+
+.photo-scroll__shade {   /* keeps the thumbnails + counter legible over bright photos */
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+  background: linear-gradient(transparent 75%, rgba(0, 0, 0, .45));
+}
+.photo-scroll.is-open .photo-scroll__shade { opacity: 1; }
+
+.photo-scroll__marker {  /* outline on the open photo's slot in the thumbnail rail */
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 25;
+  border: 2px solid var(--ps-outline);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.photo-scroll__marker.is-shown { opacity: 1; }
+
+/* Crosshair cursor — only over this section, only with a mouse */
+.photo-scroll__cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15px;
+  height: 15px;
+  z-index: 100;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.photo-scroll__cursor::before,
+.photo-scroll__cursor::after { content: ""; position: absolute; background: #fff; }
+.photo-scroll__cursor::before { left: 7px; top: 0; width: 1px; height: 15px; }
+.photo-scroll__cursor::after { top: 7px; left: 0; height: 1px; width: 15px; }
+@media (pointer: fine) {
+  .photo-scroll.is-ready .photo-scroll__pin,
+  .photo-scroll.is-ready .photo-scroll__item { cursor: none; }
+  .photo-scroll__cursor.is-shown { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-scroll .photo-scroll__item.is-hover img { scale: 1; }
+  .photo-scroll__title-text { translate: 0 0; }
+}

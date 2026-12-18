@@ -1,0 +1,21 @@
+# Gallery photos made for the House page but not used on the site
+assets/images/house-gallery/bright-treatment-room*
+assets/images/house-gallery/facial-steamer-bed*
+assets/images/house-gallery/gift-vouchers*
+assets/images/house-gallery/hair-backwash*
+assets/images/house-gallery/laser-hair-removal*
+assets/images/house-gallery/lash-extensions-closeup*
+assets/images/house-gallery/lash-treatment*
+assets/images/house-gallery/luxe-beauty-wellness*
+assets/images/house-gallery/massage*
+assets/images/house-gallery/powder-brows*
+assets/images/house-gallery/specialists-on-lounger*
+assets/images/house-gallery/staff-kitchen*
+assets/images/house-gallery/team-outside-salon*
+assets/images/house-gallery/treatment-loungers*
+assets/images/house-gallery/washroom-mirror*
+assets/images/house-gallery/washroom-pendant*
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini

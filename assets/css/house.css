@@ -1,0 +1,79 @@
+:root {
+  --ink: #f3efe8;
+  --bg: #26323f;
+  --brass: #ebcda8;
+}
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; background: var(--bg); }
+body { margin: 0; color: var(--ink); font: var(--body-weight) 16px/1.55 var(--sans); }
+.site-header.is-on-light .logo, .site-header.is-on-light .logo span { color: var(--bg); }
+
+.house-lead { padding-block: clamp(116px, 15vh, 178px) 0; }
+.house-lead header { text-align: center; margin-bottom: clamp(28px, 4vw, 53px); }
+.house-location { margin: 0 0 12px; color: var(--brass); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.house-lead h1 { margin: 0; font: 400 clamp(70px, 11vw, 150px)/.85 var(--serif); }
+.house-lead h1 em { font-weight: 400; }
+.house-exterior { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+.house-story {
+  padding-block: clamp(65px, 10vw, 135px);
+}
+.house-story h2, .house-services h2 {
+  margin: 0;
+  font: 400 clamp(46px, 6vw, 78px)/.95 var(--serif);
+  text-wrap: balance;
+}
+.house-story h2 { margin-bottom: clamp(22px, 3vw, 36px); color: #fff; white-space: nowrap; }
+.house-story__copy { color: #d9dce0; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.6; }
+.house-story__copy p { margin: 0 0 1.1em; }
+.house-story__copy p:last-child { margin-bottom: 0; }
+.house-story__copy p:first-child { color: var(--ink); font-size: clamp(19px, 2vw, 27px); line-height: 1.45; }
+/* Our story is split around the Photo Scroll: the text below it carries on in the normal size */
+.house-story:has(+ .photo-scroll) { padding-bottom: clamp(20px, 3vw, 40px); }
+.house-story--continued { padding-top: clamp(20px, 3vw, 40px); }
+.house-story--continued .house-story__copy p:first-child { color: inherit; font-size: inherit; line-height: inherit; }
+
+.house-services { overflow: clip; background: #f3eee8; color: var(--bg); padding-block: clamp(68px, 10vw, 128px); }
+.house-services h2 { margin-bottom: clamp(27px, 4vw, 50px); }
+.house-service-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px);
+  list-style: none; padding: 0; margin: 0;
+}
+.house-service-card {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+  gap: 24px; min-height: clamp(215px, 23vw, 280px); height: 100%;
+  padding: clamp(17px, 2vw, 27px); border-radius: 10px;
+  border: 1px solid #ded3c8; background: #fbf8f4; color: inherit; text-decoration: none;
+  box-shadow: 0 18px 28px -24px rgba(45,32,28,.55);
+}
+.house-service-card::after { content: "↗"; position: absolute; top: 16px; right: 18px; font-size: 16px; }
+.house-service-card::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle 160px at var(--shimmer-x, 50%) var(--shimmer-y, 50%),
+    rgba(38, 50, 63, .19), rgba(38, 50, 63, .06) 50%, transparent);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.house-service-card > * { position: relative; }
+@media (hover: hover) {
+  .house-service-card:hover::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .house-service-card::before { transition: none; }
+}
+.house-service-card:focus-visible { outline: 2px solid var(--bg); outline-offset: 3px; }
+.house-service-card h3 { margin: 24px 0 0; font: 500 35px/.99 var(--serif); overflow-wrap: anywhere; }
+.house-service-card p { margin: 9px 0 0; font-size: 14px; line-height: 1.4; color: #49535c; }
+.house-service-card__person { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.house-service-card__portrait { display: block; position: relative; overflow: hidden; border-radius: 50%; width: 46px; height: 46px; flex: none; }
+.house-service-card__portrait img {
+  position: absolute; left: 50%; top: 50%; width: 180%; height: auto;
+  transform: translate(calc(-1 * var(--face-x)), calc(-1 * var(--face-y)));
+}
+@media (max-width: 759px) {
+  .house-service-grid { grid-template-columns: minmax(0, 1fr); }
+  .house-service-card { min-height: 0; }
+  .house-service-card h3 { margin-top: 14px; }
+}

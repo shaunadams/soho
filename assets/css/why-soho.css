@@ -1,0 +1,129 @@
+/* Why SOHO cards, shared by the home page and the section preview. */
+.why{
+  --ink:#141414; --ink-soft:#1e1e1e; --cream:#f5f1ec; --card:#f3eee8;
+  --stone:#9c948a; --brass:#b08d57; --page:#fbf9f6;
+  --radius:20px; --gap:20px;
+  background:var(--page);color:var(--ink);font-family:var(--sans);font-weight:var(--body-weight);
+}
+
+.why .why__inner{padding-block:96px}
+.why .why__head{text-align:center;margin-bottom:56px}
+.why .why__head h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,5vw,52px);letter-spacing:-.03em}
+.why .why__head h2 em{font-family:var(--serif);font-weight:500;font-size:1.12em;letter-spacing:-.01em}
+.why .why__head p{margin-top:12px;color:var(--stone);font-size:17px}
+
+.why .bento{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:480px 164px minmax(164px,auto);gap:var(--gap)}
+.why .card{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--card);
+      transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.why.is-animated .card:not(.is-in){opacity:0;transform:translateY(28px)}
+.why .card h3{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.1}
+.why .t-xl{font-size:clamp(34px,3.6vw,46px)}
+.why .t-md{font-size:clamp(24px,2.4vw,28px)}
+.why .pad{position:absolute;inset:auto 26px auto 26px;z-index:2}
+
+/* Whole card is a link */
+.why .card__link{position:absolute;inset:0;z-index:5;border-radius:inherit}
+.why .card__link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* 1 and 3 — Laser and expert hands: image opens from the centre as you scroll */
+.why :is(.c-hands,.c-laser) .pad{top:30px}
+.why .reveal{position:absolute;left:0;right:0;bottom:0;height:62%;
+      clip-path:inset(0 var(--clip,0%) 0 var(--clip,0%) round 14px);will-change:clip-path}
+.why .reveal img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;
+      transform:scale(var(--zoom,1.18));will-change:transform}
+
+/* 2 — Orbit of the eight specialists */
+.why .c-orbit .pad{bottom:30px}
+.why .orbit{position:absolute;left:50%;top:41%;width:250px;height:250px;margin:-125px 0 0 -125px;
+       animation:why-orbit-spin 60s linear infinite}
+.why .orbit li{list-style:none;position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;
+       transform:rotate(var(--a)) translate(110px) rotate(calc(-1 * var(--a)))}
+.why .orbit__portrait{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:50%;
+       box-shadow:0 6px 18px rgba(20,20,20,.14);animation:why-orbit-spin 60s linear infinite reverse}
+.why .orbit li:nth-child(odd) .orbit__portrait{width:62px;height:62px;margin:-4px}
+.why .orbit__portrait img{position:absolute;left:50%;top:50%;width:180%;height:auto;display:block;
+       transform:translate(calc(-1 * var(--face-x)),calc(-1 * var(--face-y)))}
+.why .orbit__portrait[data-face="sammie"]{--face-x:45%;--face-y:34%}
+.why .orbit__portrait[data-face="lucy"]{--face-x:48%;--face-y:35%}
+.why .orbit__portrait[data-face="sarah-louise"]{--face-x:45%;--face-y:31%}
+.why .orbit__portrait[data-face="emily"]{--face-x:39%;--face-y:35%}
+.why .orbit__portrait[data-face="peita"]{--face-x:46%;--face-y:38%}
+.why .orbit__portrait[data-face="lyndsey"]{--face-x:46%;--face-y:36%}
+.why .orbit__portrait[data-face="tilly"]{--face-x:43%;--face-y:36%}
+.why .orbit__portrait[data-face="esme"]{--face-x:45%;--face-y:37%}
+@keyframes why-orbit-spin{to{transform:rotate(360deg)}}
+
+/* 4 — Three floors: slow cross-fading interiors */
+.why .c-floors{grid-row:2 / span 2;background:var(--ink)}
+.why .c-floors img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+      transform:scale(1.12);transition:opacity 1.6s ease}
+.why .c-floors img.on{opacity:1;animation:why-floor-zoom 7s linear forwards}
+@keyframes why-floor-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.why .c-floors::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,10,10,.55))}
+.why .label{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;color:#fff;
+      font-size:clamp(22px,2.2vw,26px);letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.why .c-floors .label{left:26px;bottom:26px}
+.why .label svg{flex:none}
+.why .dots{position:absolute;right:22px;top:22px;z-index:2;display:flex;gap:6px}
+.why .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .4s}
+.why .dots i.on{background:#fff}
+
+/* 7 — Our story: heading and the first paragraph */
+.why .c-story{grid-column:2 / span 2;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:40px;padding:26px 30px}
+.why .c-story h3{font-size:36px;line-height:1.05}
+.why .c-story p{font-size:17px;line-height:1.5;color:var(--ink-soft)}
+
+/* 5 — Counter */
+.why .c-count{display:grid;place-content:center;text-align:center}
+.why .c-count b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(56px,5.4vw,68px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.why .c-count span{display:block;margin-top:6px;color:var(--stone);font-size:18px}
+
+/* 6 — Attention to detail: frame draws itself around the words */
+.why .c-detail{background:var(--ink)}
+.why .c-detail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;
+      transform:scale(1.15);transition:transform 6s cubic-bezier(.2,.7,.2,1)}
+.why .c-detail.is-in img{transform:scale(1)}
+.why .c-detail::after{content:"";position:absolute;inset:0;background:rgba(10,10,10,.22)}
+.why .c-detail .label{left:50%;top:50%;transform:translate(-50%,-50%);padding:4px 6px;white-space:nowrap}
+.why .frame{position:absolute;inset:0;pointer-events:none}
+.why .frame svg{position:absolute;inset:0;overflow:visible}
+.why .frame rect{x:.75px;y:.75px;width:calc(100% - 1.5px);height:calc(100% - 1.5px);fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+      transition:stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1) .5s}
+.why .frame .h{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;
+      box-shadow:0 0 0 1.5px var(--ink);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.why .c-detail.is-in .frame rect{stroke-dashoffset:0}
+.why .c-detail.is-in .frame .h{transform:scale(1)}
+.why .c-detail.is-in .frame .h:nth-of-type(1){transition-delay:1.7s}
+.why .c-detail.is-in .frame .h:nth-of-type(2){transition-delay:1.8s}
+.why .c-detail.is-in .frame .h:nth-of-type(3){transition-delay:1.9s}
+.why .c-detail.is-in .frame .h:nth-of-type(4){transition-delay:2s}
+
+/* Gentle image lift on hover (desktop) */
+@media (hover:hover){
+  .why .c-floors:hover img.on{filter:brightness(1.05)}
+  .why .card{will-change:transform}
+}
+
+/* ---------- Tablet & mobile ---------- */
+@media (max-width:900px){
+  .why .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .why .c-hands,.why .c-orbit,.why .c-laser{height:420px}
+  .why .c-floors{grid-row:auto;height:420px}
+  .why .c-story{grid-column:1 / -1;grid-template-columns:1fr;gap:12px;height:auto}
+  .why .c-count,.why .c-detail{height:200px}
+}
+@media (max-width:759px){
+  .why .bento{grid-template-columns:minmax(0,1fr)}
+  .why .c-story{grid-column:auto}
+  .why .c-detail{height:240px}
+}
+
+/* Respect people who switch animations off */
+@media (prefers-reduced-motion:reduce){
+  .why .card,.why.is-animated .card:not(.is-in){opacity:1;transform:none;transition:none}
+  .why .orbit,.why .orbit__portrait,.why .c-floors img.on{animation:none}
+  .why .reveal{--clip:0%}
+  .why .reveal img,.why .c-detail img{transform:none}
+  .why .frame rect{stroke-dashoffset:0;transition:none}
+  .why .frame .h{transform:scale(1);transition:none}
+}

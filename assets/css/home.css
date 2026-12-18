@@ -1,0 +1,146 @@
+:root{
+  --bg:#26323f;
+  --ink:#f3efe8;
+  --ink-soft:rgba(243,239,232,.7);
+  --team-bg:var(--page-wipe-color,#F3EEE8);
+  --hero-stage-height:100vh;
+  --hero-width:100vw;
+  --hero-height:min(100vh, calc(var(--hero-width) * 1028 / 2008));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scrollbar-gutter:stable}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:var(--body-weight);-webkit-font-smoothing:antialiased}
+
+/* ---------- Hero ---------- */
+/* Keep the last hero view pinned for the extra screen the team section covers. */
+.hero{height:calc(var(--hero-stage-height) * 3.6);position:relative}
+.hero__stage{
+  position:sticky;top:0;height:var(--hero-stage-height);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero__video{
+  width:var(--hero-width);
+  height:var(--hero-height);
+  flex:none;
+  position:relative;overflow:hidden;
+  transform-origin:50% 50%;
+  will-change:transform,opacity;
+  opacity:0;
+}
+.hero__video video{width:100%;height:100%;display:block;object-fit:cover;object-position:center top}
+@media (max-width:759px) and (orientation:portrait){
+  :root{--hero-stage-height:100svh}
+  .hero__video{height:var(--hero-stage-height)}
+  /* Centre the crop on the door and the sign above it in the 2008 × 1028 source. */
+  .hero__video video{
+    position:absolute;left:50%;top:50%;
+    width:max(calc(100vw * 2008 / 474), calc(100svh * 2008 / 850));
+    height:auto;aspect-ratio:2008/1028;
+    transform:translate(-46.85%,-47.08%);
+  }
+}
+.hero__video.is-in{animation:fadeIn 2.4s ease forwards}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.scroll-hint{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);
+  opacity:0;transition:opacity .6s ease 2.1s;
+}
+.is-loaded .scroll-hint{opacity:1}
+.is-loaded.has-scrolled .scroll-hint{opacity:0;transition-delay:0s}
+
+/* ---------- Hero text: fades in as the video fades out ---------- */
+.hero__text{
+  position:absolute;left:50%;top:50%;width:min(760px,90vw);
+  display:flex;flex-direction:column;
+  transform:translate(-50%,-50%);text-align:center;
+  opacity:0;will-change:opacity,transform;pointer-events:none;
+}
+.hero__text.is-active{pointer-events:auto}
+.hero__text h2{order:-1;font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1.05}
+.hero__text h2 em{font-style:italic}
+.hero__text h1{margin-top:24px;color:var(--ink-soft);font-size:17px;font-weight:var(--body-weight);line-height:1.6}
+
+/* ---------- Hero cover ---------- */
+.page-content{position:relative;z-index:1;margin-top:calc(-1 * var(--hero-stage-height))}
+.page-content__edge{
+  display:block;position:absolute;left:0;bottom:calc(100% - 1px);width:100%;
+  height:min(12vw,calc(var(--hero-stage-height) * .21),170px);pointer-events:none;
+  color:var(--team-bg);transform:scaleY(var(--cover-curve,0));transform-origin:50% 100%;
+}
+
+/* ---------- Team ---------- */
+.team{
+  overflow:clip;background:var(--team-bg);color:var(--bg);
+  padding-block:clamp(88px,12vh,144px);
+}
+.team h2{margin:0 0 clamp(28px,4vw,56px);font:400 clamp(46px,7vw,96px)/.95 var(--serif)}
+.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,38px);list-style:none}
+.team-card{
+  position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:16px;
+  background:#d7c9bc;color:#fff;text-decoration:none;
+  box-shadow:0 24px 32px -25px rgba(45,32,28,.55);
+}
+.team-card img{display:block;width:100%;height:100%;object-fit:cover}
+.team-card__caption{
+  position:absolute;inset:auto 0 0;display:grid;
+  padding:clamp(38px,5vw,74px) clamp(12px,1.5vw,22px) clamp(14px,1.6vw,24px);
+  background:linear-gradient(transparent,rgba(23,29,36,.84) 46%,rgba(23,29,36,.96));
+}
+.team-card__name{font:500 clamp(23px,2.8vw,37px)/1 var(--serif)}
+.team-card__services{padding-top:5px;font-size:clamp(12px,1.15vw,16px);line-height:1.35}
+.team-card:focus-visible{outline:2px solid var(--bg);outline-offset:3px}
+/* With a mouse: the name always shows; on hover it slides up and what they do appears below it */
+@media (hover:hover){
+  .team-card__caption{grid-template-rows:auto 0fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1)}
+  .team-card__services{min-height:0;overflow:hidden;opacity:0;transition:opacity .25s ease}
+  .team-card:is(:hover,:focus-visible) .team-card__caption{grid-template-rows:auto 1fr}
+  .team-card:is(:hover,:focus-visible) .team-card__services{opacity:1;transition:opacity .35s ease .1s}
+}
+@media (max-width:759px){
+  .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .team-card__caption{padding:34px 10px 11px}
+  .team-card__name{font-size:21px}
+  .team-card__services{padding-top:3px;font-size:11px;line-height:1.3}
+  .team-card{border-radius:12px}
+}
+
+/* ---------- Team photo (dark band between Why SOHO and the FAQ) ---------- */
+.house-photo{background:var(--bg);padding-block:clamp(48px,8vw,112px)}
+.house-photo img{display:block;width:100%;height:auto;border-radius:10px}
+
+/* ---------- Frequently asked questions ---------- */
+.faq{background:var(--team-bg);color:var(--bg);padding-block:clamp(64px,11vw,136px)}
+.faq__inner{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);align-items:start;
+  gap:clamp(36px,7vw,96px);
+}
+.faq h2{font:400 clamp(44px,5.5vw,76px)/.98 var(--serif);text-wrap:balance}
+.faq details{border-top:1px solid #c9c0b8}
+.faq details:last-child{border-bottom:1px solid #c9c0b8}
+.faq summary{
+  display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:16px;
+  min-height:62px;padding:17px 2px;cursor:pointer;list-style:none;
+  font-size:clamp(16px,1.5vw,19px);line-height:1.35;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";width:15px;height:15px;
+  background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,
+    linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;
+}
+.faq details[open] summary::after{background-size:100% 1px,0 0}
+.faq p{max-width:56ch;padding:0 24px 20px 2px;color:#4a5056;font-size:16px;line-height:1.55}
+.faq a{color:var(--bg);text-underline-offset:3px}
+.faq :is(summary,a):focus-visible{outline:2px solid var(--bg);outline-offset:3px}
+@media (max-width:759px){
+  .faq__inner{grid-template-columns:1fr;gap:28px}
+  .faq h2{text-wrap:initial}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .page-content__edge{display:none}
+  .hero__video.is-in{animation:none;opacity:1}
+  .team-card__caption,.team-card__services{transition:none}
+}

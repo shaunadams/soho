@@ -1,0 +1,41 @@
+:root {
+  --serif: "Cormorant Garamond";
+  --sans: "Poppins";
+  --body-weight: 300;
+}
+
+.section-width {
+  width: min(1100px, calc(100% - 2 * clamp(20px, 5vw, 40px)));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 110;
+  padding: .7em 1em;
+  color: #26323f;
+  background: #f3eee8;
+  transform: translateY(calc(-100% - 16px));
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid #26323f;
+  outline-offset: 2px;
+}
+
+#main-content:focus { outline: none; }
+
+[data-rise-slot] { min-width: 0; perspective: 1150px; perspective-origin: 50% -15%; }
+[data-rise-card] {
+  transform: var(--card-pose, none);
+  transform-origin: 50% 100%;
+  filter: brightness(var(--card-brightness, 1));
+  backface-visibility: hidden;
+}
+[data-rise-card]:focus-visible { transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-rise-card] { transform: none; filter: none; }
+}

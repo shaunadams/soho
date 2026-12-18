@@ -1,0 +1,98 @@
+:root {
+  --surface: #202b36;
+  --ink: #f3efe8;
+  --muted: #c4c8cb;
+  --accent: #ebcda8;
+  --rule: rgba(243, 239, 232, .2);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+html:has(.gallery-lightbox[open]) { overflow: hidden; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: var(--body-weight) 16px/1.6 var(--sans); }
+a { color: inherit; }
+a:focus-visible { outline: 1px solid var(--accent); outline-offset: 5px; }
+
+.profile { padding-block: calc(80px + clamp(36px, 8vh, 100px)) 72px; }
+.profile img, .gallery-lightbox img { border-radius: 10px; }
+.profile-intro { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: clamp(36px, 6vw, 96px); }
+.location { margin: 0 0 16px; color: var(--accent); font-size: 12px; letter-spacing: .13em; text-transform: uppercase; }
+h1 { margin: 0; font: 400 clamp(42px, 5.8vw, 88px)/.99 var(--serif); text-wrap: balance; }
+.brand { margin: 16px 0 0; color: var(--accent); }
+.intro { max-width: 38ch; margin: 24px 0 0; color: var(--muted); font-size: 17px; }
+.portrait-media { position: relative; width: 100%; max-width: 412px; justify-self: end; }
+.portrait { display: block; width: 100%; height: auto; }
+.portrait-logo { position: absolute; right: 5%; bottom: 4.25%; width: 25%; height: auto; background: #f3eee8; }
+
+.profile-details {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) minmax(0, 4fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 48px);
+  margin-top: clamp(38px, 8vh, 96px);
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+.treatments h2 { margin: 0 0 12px; font: 500 38px/1.1 var(--serif); }
+.treatments ul { margin: 0 0 26px; padding-left: 20px; color: var(--muted); }
+.treatments li { scroll-margin-top: 24px; }
+.treatments li:target { color: var(--accent); }
+.contact-link { display: inline-flex; min-height: 44px; align-items: center; padding: 10px 20px; border: 1px solid var(--rule); border-radius: 99px; text-decoration: none; }
+.contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+.treatment-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2.4vw, 32px); }
+.treatment-gallery a { position: relative; display: block; }
+.treatment-gallery img { display: block; width: 100%; height: auto; }
+.treatment-gallery a::after {
+  content: "+";
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(20, 27, 34, .83);
+  color: var(--ink);
+}
+.treatment-gallery a:hover::after, .treatment-gallery a:focus-visible::after { background: var(--accent); color: var(--surface); }
+
+.gallery-lightbox {
+  width: min(1200px, calc(100% - 24px), calc(max(180px, 100dvh - 160px) * 4 / 3));
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+}
+.gallery-lightbox::backdrop { background: rgba(12, 18, 24, .92); }
+.gallery-toolbar, .gallery-navigation { display: flex; align-items: center; gap: 8px; padding: 6px 8px; }
+.gallery-toolbar { justify-content: space-between; }
+.gallery-navigation { justify-content: space-between; }
+.gallery-lightbox button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.gallery-lightbox button:hover, .gallery-lightbox button:focus-visible { color: var(--accent); }
+.gallery-lightbox button:focus-visible { outline: 1px solid var(--accent); outline-offset: -2px; }
+.gallery-navigation button, .gallery-lightbox .gallery-close { font-size: 24px; line-height: 1; }
+.gallery-image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #121b24; }
+.gallery-caption { min-width: 0; text-align: center; font-size: 14px; line-height: 1.4; }
+.gallery-position { display: block; color: var(--muted); font-size: 12px; }
+
+@media (max-width: 759px) {
+  .profile-intro { grid-template-columns: 1fr; }
+  .portrait-media { justify-self: start; }
+  .profile-details { grid-template-columns: 1fr; }
+  .treatment-gallery { grid-template-columns: minmax(0, 1fr); }
+}
