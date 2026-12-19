@@ -1,0 +1,19 @@
+# SOHO House of Beauty
+
+> SOHO House of Beauty is a hair and beauty salon at 45 Boutport Street, Barnstaple, North Devon, EX31 1SE (phone 01271 320716). Opened in January 2026, it is home to eight independent specialists across three floors. Each specialist manages their own bookings: contact them directly using the details on their page.
+
+## Pages
+
+- [Home](https://sohohouseofbeauty.co.uk/): the salon, the team, why SOHO and frequently asked questions
+- [The House](https://sohohouseofbeauty.co.uk/house/): our story, gallery and the services offered
+
+## Specialists
+
+- [Sammie](https://sohohouseofbeauty.co.uk/team/sammie/): owner; laser hair removal and permanent powder brows
+- [Peita](https://sohohouseofbeauty.co.uk/team/peita/): BIAB and gel nails
+- [Sarah-Louise](https://sohohouseofbeauty.co.uk/team/sarah-louise/): bespoke hairdressing
+- [Lyndsey Fleet](https://sohohouseofbeauty.co.uk/team/lyndsey/): hair styling
+- [Tilly Beer](https://sohohouseofbeauty.co.uk/team/tilly/): massage, facials, waxing and BIAB nails
+- [Esme Parsley](https://sohohouseofbeauty.co.uk/team/esme/): aesthetics and skincare
+- [Emily](https://sohohouseofbeauty.co.uk/team/emily/): lashes and brows
+- [Lucy](https://sohohouseofbeauty.co.uk/team/lucy/): lashes and brows
