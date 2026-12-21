@@ -6,7 +6,6 @@
 * { box-sizing: border-box; }
 html { scrollbar-gutter: stable; background: var(--bg); }
 body { margin: 0; color: var(--ink); font: var(--body-weight) 16px/1.55 var(--sans); }
-.site-header.is-on-light .logo, .site-header.is-on-light .logo span { color: var(--bg); }
 
 .house-lead { padding-block: clamp(116px, 15vh, 178px) 0; }
 .house-lead header { text-align: center; margin-bottom: clamp(28px, 4vw, 53px); }

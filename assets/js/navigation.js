@@ -1,14 +1,33 @@
 (() => {
   const base = new URL('../../', document.currentScript.src);
   const header = document.getElementById('header');
-  const lightSection = document.querySelector('[data-light-header]');
-  if (lightSection) {
-    const updateHeaderTone = () => {
-      const { top, bottom } = lightSection.getBoundingClientRect();
-      header.classList.toggle('is-on-light', top <= 44 && bottom > 44);
+  // Logo colour follows whatever is behind it: white on dark, dark blue on light.
+  const logo = header.querySelector('.logo');
+  if (logo) {
+    const isLightBehind = (x, y) => {
+      for (const el of document.elementsFromPoint(x, y)) {
+        if (header.contains(el) || el.closest('dialog')) continue;
+        for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+          if (/^(IMG|VIDEO|CANVAS|IFRAME|PICTURE)$/.test(n.tagName)) return false;
+          const c = (getComputedStyle(n).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+          if (c.length >= 3 && (c.length < 4 || c[3] > 0.5)) {
+            return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 > 0.55;
+          }
+        }
+      }
+      return false;
     };
-    addEventListener('scroll', updateHeaderTone, { passive: true });
-    addEventListener('resize', updateHeaderTone);
+    let queued = false;
+    const updateHeaderTone = () => {
+      queued = false;
+      const r = logo.getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      header.classList.toggle('is-on-light', isLightBehind(r.left + 6, y) || isLightBehind(r.left + r.width / 2, y));
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(updateHeaderTone); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    addEventListener('load', queue);
     updateHeaderTone();
   }
   const template = document.createElement('template');

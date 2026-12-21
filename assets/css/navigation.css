@@ -14,11 +14,12 @@
   position:absolute;top:22px;left:var(--header-gutter);
   color:var(--ink);text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;line-height:1;
   opacity:0;visibility:hidden;transform:translateY(-12px);
-  transition:opacity .5s ease,transform .5s ease;
+  transition:opacity .5s ease,transform .5s ease,color .3s ease;
 }
 .site-header.is-visible:not(.is-over-team) .logo{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 .logo b{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:.22em}
-.logo span{font-family:var(--serif);font-size:14px;letter-spacing:.06em;color:var(--ink-soft);margin-top:4px}
+.logo span{font-family:var(--serif);font-size:14px;letter-spacing:.06em;color:var(--ink-soft);margin-top:4px;transition:color .3s ease}
+.site-header.is-on-light .logo,.site-header.is-on-light .logo span{color:#26323f}
 
 .burger{
   position:fixed;transform:translate(-50%,-50%);
