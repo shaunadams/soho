@@ -6,7 +6,7 @@ document.body.insertAdjacentHTML('beforeend', `
       <button type="button" class="gallery-play">Play slideshow</button>
       <button type="button" class="gallery-close" aria-label="Close gallery" autofocus>×</button>
     </div>
-    <img class="gallery-image" width="1200" height="900" alt="">
+    <img class="gallery-image" width="1200" height="1500" alt="">
     <div class="gallery-navigation">
       <button type="button" class="gallery-previous" aria-label="Previous photo">←</button>
       <div class="gallery-caption" aria-live="polite">
