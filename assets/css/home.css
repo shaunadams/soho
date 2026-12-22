@@ -28,6 +28,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:v
   opacity:0;
 }
 .hero__video video{width:100%;height:100%;display:block;object-fit:cover;object-position:center top}
+/* Hide Safari's big play button if it blocks autoplay; the poster shows instead */
+.hero__video video::-webkit-media-controls,.hero__video video::-webkit-media-controls-start-playback-button,.hero__video video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
 @media (max-width:759px) and (orientation:portrait){
   :root{--hero-stage-height:100svh}
   .hero__video{height:var(--hero-stage-height)}

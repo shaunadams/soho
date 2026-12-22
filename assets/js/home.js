@@ -20,6 +20,19 @@
   video.addEventListener('canplay', show, { once:true });
   setTimeout(show, 1500);
 
+  // Safari can refuse autoplay (Low Power Mode, or its per-site Auto-Play setting).
+  // Keep trying, and start the video on the visitor's first touch, click or key press.
+  video.muted = true;
+  const tryPlay = () => { const r = video.play(); if (r) r.catch(() => {}); };
+  const kickEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+  const kick = () => {
+    tryPlay();
+    if (!video.paused) kickEvents.forEach(e => removeEventListener(e, kick));
+  };
+  kickEvents.forEach(e => addEventListener(e, kick, { passive:true }));
+  video.addEventListener('playing', () => kickEvents.forEach(e => removeEventListener(e, kick)), { once:true });
+  tryPlay();
+
   // 2. Scroll: fade the video down to a faint 5% (it stays full size behind the text); then reveal the header logo
   const VIDEO_REST = 0.05;
   const ease = t => 1 - Math.pow(1 - t, 3);
