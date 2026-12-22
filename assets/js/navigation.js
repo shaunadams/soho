@@ -52,10 +52,9 @@
               </ul>
             </li>
             <li>
-              <button type="button" class="service" aria-expanded="false" aria-controls="nail-providers">BIAB &amp; gel nails</button>
+              <a class="service" href="team/peita/" data-preview="nail-providers">BIAB &amp; gel nails</a>
               <ul class="providers" id="nail-providers" hidden>
                 <li class="provider"><a href="team/peita/"><span class="provider__portrait"><img src="assets/images/peita.webp" width="412" height="471" alt=""></span>Peita</a></li>
-                <li class="provider"><a href="team/tilly/"><span class="provider__portrait"><img src="assets/images/tilly.webp" width="412" height="471" alt=""></span>Tilly</a></li>
               </ul>
             </li>
             <li>
