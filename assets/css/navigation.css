@@ -99,7 +99,7 @@
 .services > li{border-bottom:1px solid var(--menu-line)}
 .service{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  min-height:44px;width:100%;padding:clamp(3px,1vh,9px) 0;border:0;background:none;cursor:pointer;
+  min-height:clamp(40px,7vh,44px);width:100%;padding:clamp(3px,1vh,9px) 0;border:0;background:none;cursor:pointer;
   color:var(--ink);text-align:left;text-decoration:none;font:400 clamp(22px,min(3.1vw,5vh),44px)/1.05 var(--serif);
   transition:color .2s ease;
 }

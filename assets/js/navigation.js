@@ -58,6 +58,12 @@
               </ul>
             </li>
             <li>
+              <a class="service" href="team/tilly/" data-preview="pedicure-providers">Pedicures</a>
+              <ul class="providers" id="pedicure-providers" hidden>
+                <li class="provider"><a href="team/tilly/"><span class="provider__portrait"><img src="assets/images/tilly.webp" width="412" height="471" alt=""></span>Tilly</a></li>
+              </ul>
+            </li>
+            <li>
               <button type="button" class="service" aria-expanded="false" aria-controls="lash-providers">Lashes &amp; brows</button>
               <ul class="providers" id="lash-providers" hidden>
                 <li class="provider"><a href="team/lucy/"><span class="provider__portrait"><img src="assets/images/lucy.webp" width="412" height="471" alt=""></span>Lucy</a></li>
