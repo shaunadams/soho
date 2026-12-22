@@ -45,7 +45,7 @@
           <h2>Services offered</h2>
           <ul class="services">
             <li>
-              <button type="button" class="service" aria-expanded="false" aria-controls="hair-providers">Bespoke hair</button>
+              <button type="button" class="service" aria-expanded="false" aria-controls="hair-providers">Bespoke hair stylists</button>
               <ul class="providers" id="hair-providers" hidden>
                 <li class="provider"><a href="team/lyndsey/"><span class="provider__portrait"><img src="assets/images/lyndsey.webp" width="412" height="471" alt=""></span>Lyndsey</a></li>
                 <li class="provider"><a href="team/sarah-louise/"><span class="provider__portrait"><img src="assets/images/sarah-louise.webp" width="412" height="471" alt=""></span>Sarah-Louise</a></li>
